@@ -105,3 +105,118 @@ body {
 }
 .kitchen-app footer { padding-bottom: max(26px, calc(env(safe-area-inset-bottom, 0px) + 16px)); }
 .kitchen-app .kitchen-toast { bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 12px)); }
+
+/* ---------- Room for the "Powered by Netlify" badge ---------- */
+/* Netlify adds a fixed badge (an iframe) at the bottom right of the page on some plans. It covered
+   the cooking game's ingredient tray and the oven notes. When the badge is on the page, the bottom
+   of each screen keeps a clear band for it; without the badge (local, or switched off) nothing moves. */
+:root { --badge-space: 0px; }
+:root:has(#nl-badge-frame, iframe[src*="netlify"]) { --badge-space: 64px; }
+body { padding-bottom: var(--badge-space); }
+.ck-app .ck-tray { padding-bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + var(--badge-space)); }
+.ck-app .ck-finale-main { padding-bottom: calc(64px + var(--badge-space)); }
+
+/* ---------- Headings: no tight letter-spacing on the kids' screens ---------- */
+/* globals.css gives every h1 -1.3px letter-spacing, sized for big desktop headings. At phone sizes
+   it crushed the letters together ("Rainbow mini pizzas" in the game's top bar). */
+.little-app h1, .little-app h2, .ck-app h1, .ck-app h2, .ck-app .ck-title, .ck-app .ck-step-title { letter-spacing: -0.01em; }
+
+/* ---------- Cooking game: the oven / stove step ---------- */
+/* The button, the meter and the note stay inside their column at every size. */
+.ck-app .ck-cook { min-width: 0; width: 100%; }
+.ck-app .ck-cook .ck-big { max-width: 100%; }
+.ck-app .ck-cook .ck-meter { width: 100%; max-width: 320px; }
+@media (max-width: 650px), (max-height: 560px) {
+  .ck-app .ck-cook .ck-big { min-height: 52px; padding: 10px 18px; font-size: 18px; line-height: 1.2; }
+  .ck-app .ck-cook .ck-note { margin: 0; font-size: 13px; line-height: 1.35; }
+}
+
+/* ---------- Kids' home: one size for every header button ---------- */
+@media (max-width: 650px), (max-height: 500px) {
+  /* Row 1: the brand on the left, Parent settings on the right. Row 2: three equal tabs. */
+  .little-app .little-header {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 8px;
+    min-height: 0; padding: 30px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+  }
+  .little-app .little-brand { grid-column: 1; grid-row: 1; min-width: 0; font-size: 17px; white-space: nowrap; }
+  .little-app .little-brand b { font-size: 11px; padding: 2px 7px; }
+  .little-app .little-header > button {
+    grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 6px 12px !important; font-size: 13px; line-height: 1.1; white-space: nowrap;
+    border-width: 3px !important; box-shadow: 0 3px 0 #f3c9d4 !important;
+  }
+  .little-app .child-nav {
+    grid-column: 1 / -1; grid-row: 2; order: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; width: 100%; margin: 0;
+  }
+  .little-app .child-nav button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-width: 0; min-height: 56px; height: 56px; margin: 0; padding: 4px 4px; border-width: 3px;
+    font-size: 13px; line-height: 1.1; white-space: nowrap;
+    box-shadow: 0 3px 0 #f3c9d4;
+  }
+  .little-app .child-nav button[aria-current="page"] { box-shadow: 0 3px 0 #a3214f; }
+  /* "Let's cook!" is a sign, not a button: on phones it reads as a title, so the only pill-shaped
+     things are real buttons, all 44px tall with the same border. */
+  .little-app .ks-banner { margin: 18px 0 0 14px !important; justify-content: flex-start !important; }
+  .little-app .ks-banner span {
+    padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+    color: #d6336c; font-size: 26px !important; line-height: 44px;
+  }
+  .little-app .ks-all {
+    min-height: 44px; padding: 4px 12px !important; border-width: 3px; font-size: 14px !important;
+    box-shadow: 0 3px 0 #f3c9d4;
+  }
+}
+/* The narrowest phones: drop the "little kitchen" tag so the brand and Parent settings share a row. */
+@media (max-width: 379px) {
+  .little-app .little-brand b { display: none; }
+}
+
+/* ---------- Kids' home: brand fits on one line ---------- */
+@media (max-width: 430px) {
+  /* Brand and Parent settings share the top row; the "little kitchen" tag would wrap under it. */
+  .little-app .little-brand b { display: none; }
+}
+@media (max-width: 650px), (max-height: 500px) {
+  .little-app .little-brand { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  /* "Let's cook!" and "See all dishes" share one row. */
+  .little-app .ks-banner { margin-top: 18px !important; }
+  .little-app .ks-all { top: 18px !important; right: 12px; }
+}
+
+/* ---------- Landscape phones: everything in the right-hand column fits ---------- */
+@media (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  /* A wider control column; the dish still takes the left side at full height. */
+  .ck-app:not(.ck-finale) .ck-main { grid-template-columns: minmax(0, 1fr) minmax(260px, 44%); }
+  /* No room for a second Sprig beside the controls: the column belongs to the buttons and text. */
+  .ck-app .ck-dish-sprig-tray { display: none !important; }
+  .ck-app .ck-instruction { gap: 4px 8px; }
+  .ck-app .ck-step-title { font-size: 18px; line-height: 1.2; }
+  .ck-app .ck-cook { gap: 6px; }
+  .ck-app .ck-cook .ck-big { min-height: 48px; padding: 8px 14px; font-size: 17px; }
+  /* The quiz: no extra Sprig or label, compact answers in two columns. */
+  .ck-app .ck-quiz.ck-quiz-pop { padding-top: 0; }
+  .ck-app .ck-quiz-pop .ck-quiz-sprig, .ck-app .ck-quiz-who { display: none; }
+  .ck-app .ck-quiz-card::before { display: none; }
+  .ck-app .ck-quiz-card { gap: 6px; padding: 10px; border-width: 3px; border-radius: 18px; }
+  .ck-app .ck-quiz-card .ck-question { padding: 0; font-size: 16px; }
+  .ck-app .ck-quiz-card .ck-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ck-app .ck-answer { min-width: 0; min-height: 44px; padding: 4px 10px 4px 4px; font-size: 14px; gap: 6px; }
+  .ck-app .ck-answer svg { width: 32px; height: 32px; }
+  .ck-app .ck-quiz-card .ck-feedback { font-size: 13px; }
+}
+
+@media (max-height: 560px) and (min-aspect-ratio: 5/4) {
+  /* Landscape: the stars stay in the top bar instead of taking a row of their own. */
+  .ck-app .ck-top { grid-template-columns: auto minmax(0, 1fr) minmax(90px, 200px) auto; }
+  .ck-app .ck-progress { grid-column: auto; grid-row: auto; }
+  .ck-app .ck-answer span { line-height: 1.1; text-align: left; }
+}
+@media (max-height: 380px) and (min-aspect-ratio: 5/4) {
+  /* Very short screens: the answers lose their pictures so all of them fit without scrolling. */
+  .ck-app .ck-answer svg, .ck-app .ck-answer img { display: none; }
+  .ck-app .ck-answer { padding: 4px 10px; justify-content: center; }
+  .ck-app .ck-quiz-card .ck-question { font-size: 15px; line-height: 1.2; }
+  .ck-app .ck-quiz-card .ck-feedback:empty, .ck-app .ck-quiz-card .ck-feedback { min-height: 0; margin: 0; }
+}

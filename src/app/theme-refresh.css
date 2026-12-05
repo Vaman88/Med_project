@@ -662,7 +662,11 @@
 @media (prefers-reduced-motion: reduce) {
   .sprig-live .sprig-svg, .sprig-poke .sprig-figure-inner, .sprig-live .sprig-bubble { animation: none !important; transition: none !important; }
 }
-.sprig-live .sprig-poke { height: var(--sprig-size, 96px); width: auto; }
+.sprig-live .sprig-poke { position: relative; height: var(--sprig-size, 96px); width: auto; }
+/* The drawing fills the button without sizing it: Safari otherwise sizes the button from the SVG's
+   300px default width, so Sprig took most of a phone's width and squeezed the oven button and the
+   kids' greeting into a thin column. The button's width comes from its height and aspect-ratio. */
+.sprig-live .sprig-figure-inner { position: absolute; inset: 0; }
 /* A tapped message fades out at the end of its ~7 seconds. */
 .sprig-live .sprig-bubble-timed { animation: sprig-say 260ms cubic-bezier(.2, .8, .3, 1) both, sprig-fade 700ms ease 6300ms forwards; }
 @keyframes sprig-fade { to { opacity: 0; transform: translateY(-6px); } }
